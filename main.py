@@ -84,7 +84,14 @@ def run(args):
     if not args.dry_run: send(text,f'Trump Market Intelligence | {now.date()} | {len(signals)} stocks')
     logging.info('Report created; email %s', 'skipped' if args.dry_run else 'sent')
 
-if __name__=='__main__':
-    logging.basicConfig(level=logging.INFO,format='%(levelname)s %(message)s')
-    p=argparse.ArgumentParser(); p.add_argument('--dry-run',action='store_true'); args=p.parse_args(); run(args)
-); run(args)
+
+if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(levelname)s %(message)s"
+    )
+    p = argparse.ArgumentParser()
+    p.add_argument("--dry-run", action="store_true")
+    args = p.parse_args()
+    run(args)
+
