@@ -18,6 +18,7 @@ class Research:
     def search(self, query, topic='news', days=2, domains=None):
         args=dict(query=query, topic=topic, time_range='day' if days==1 else 'week', max_results=7, search_depth='basic')
         if domains: args['include_domains']=domains
+        logging.info("Tavily search: %s", query[:180])
         result=self.client.search(**args)
         found=[]
         for row in result.get('results',[]):
@@ -68,6 +69,7 @@ def run(args):
         event=next((e for e in events if e.headline==c.event),None)
         if not event: continue
         seen.add(c.ticker)
+        logging.info("Analyzing stock %s (%s/%s)", c.ticker, len(signals)+1, limit)
         company=research.search(f'{c.company} {c.ticker} Trump {event.headline} company financial impact','finance')
         market=research.search(f'{c.company} {c.ticker} stock market reaction analyst sentiment {event.headline}','finance')
         ev=[x for x in initial if x['id'] in event.sources]+company+market
@@ -85,3 +87,4 @@ def run(args):
 if __name__=='__main__':
     logging.basicConfig(level=logging.INFO,format='%(levelname)s %(message)s')
     p=argparse.ArgumentParser(); p.add_argument('--dry-run',action='store_true'); args=p.parse_args(); run(args)
+); run(args)
