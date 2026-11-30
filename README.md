@@ -1,4 +1,4 @@
-#  Market Intelligence
+#  Market Intelligences
 Headless, scheduled Python multi-agent research pipeline using Gemini, Tavily and Gmail SMTP. No brokerage access or automatic orders.
 
 ## GitHub setup
